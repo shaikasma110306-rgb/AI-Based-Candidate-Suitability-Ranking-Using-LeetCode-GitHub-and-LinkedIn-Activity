@@ -1,0 +1,2 @@
+# AI-Based-Candidate-Suitability-Ranking-Using-LeetCode-GitHub-and-LinkedIn-Activity
+Recruiters often rely only on resumes, which do not fully reflect a candidate’s skills and experience. Important data from platforms like LeetCode, GitHub, and LinkedIn is not analyzed together. This project aims to build an AI-based system that combines data from these platforms, matches it with job requirements, and ranks candidates.
