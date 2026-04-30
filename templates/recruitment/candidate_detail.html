@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4">
+    <h2>Candidate Profile: {{ candidate.full_name }}</h2>
+    <a href="{% url 'job_dashboard' candidate.job_role_applying_for.id %}" class="btn btn-secondary btn-sm mb-3">&larr; Back to Ranked List</a>
+</div>
+
+<div class="row">
+    <!-- Basic Details -->
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">Basic Info</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Email:</strong> {{ candidate.email }}</p>
+                <p><strong>Phone:</strong> {{ candidate.phone_number }}</p>
+                <p><strong>Applied Role:</strong> {{ candidate.job_role_applying_for.title }}</p>
+                <hr>
+                <h6>Profiles:</h6>
+                <ul>
+                    <li><a href="{{ candidate.leetcode_url }}" target="_blank">LeetCode Profile</a></li>
+                    <li><a href="{{ candidate.github_url }}" target="_blank">GitHub Profile</a></li>
+                    <li><a href="{{ candidate.linkedin_url }}" target="_blank">LinkedIn Profile</a></li>
+                </ul>
+                <div class="mt-3">
+                    {% if candidate.resume %}
+                    <a href="{{ candidate.resume.url }}" class="btn btn-outline-primary btn-sm" target="_blank">View Uploaded Resume</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scores & Comparison -->
+    <div class="col-md-8 mb-4">
+        <div class="card h-100 shadow-sm border-0">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Score Breakdown & Analysis</h5>
+            </div>
+            <div class="card-body">
+                {% if candidate.score %}
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Final Score:</strong> <h4 class="text-success">{{ candidate.score.final_score }}%</h4></div>
+                    <div class="col-md-9">
+                        <div class="progress mt-2" style="height: 25px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: {{ candidate.score.final_score }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <small class="text-muted">Resume Match</small>
+                        <h5>{{ candidate.score.resume_score }}%</h5>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">LeetCode</small>
+                        <h5>{{ candidate.score.leetcode_score }}%</h5>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">GitHub</small>
+                        <h5>{{ candidate.score.github_score }}%</h5>
+                    </div>
+                    <div class="col-md-3">
+                        <small class="text-muted">LinkedIn</small>
+                        <h5>{{ candidate.score.linkedin_score }}%</h5>
+                    </div>
+                </div>
+
+                <div class="accordion" id="accordionAnalysis">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReasoning">
+                                Detailed Ranking Reasoning
+                            </button>
+                        </h2>
+                        <div id="collapseReasoning" class="accordion-collapse collapse show" data-bs-parent="#accordionAnalysis">
+                            <div class="accordion-body">
+                                <pre style="white-space: pre-wrap; font-family: inherit;">{{ candidate.score.ranking_reason }}</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseGaps">
+                                Skill Gap Detection
+                            </button>
+                        </h2>
+                        <div id="collapseGaps" class="accordion-collapse collapse" data-bs-parent="#accordionAnalysis">
+                            <div class="accordion-body text-danger">
+                                {{ candidate.score.skill_gap_detection }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseImprovement">
+                                Improvement Suggestions
+                            </button>
+                        </h2>
+                        <div id="collapseImprovement" class="accordion-collapse collapse" data-bs-parent="#accordionAnalysis">
+                            <div class="accordion-body text-info">
+                                {{ candidate.score.improvement_suggestions }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <p>No score calculated yet (candidate might be ineligible).</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Parsed Data Section -->
+<div class="row">
+    <div class="col-12 mb-4">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Parsed Resume Data</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p><strong>Skills:</strong> {{ candidate.skills|default:"Not available" }}</p>
+                        <p><strong>Education:</strong> {{ candidate.education|default:"Not available" }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Experience:</strong> {{ candidate.experience|default:"Not available" }}</p>
+                        <p><strong>Projects:</strong> {{ candidate.projects|default:"Not available" }}</p>
+                        <p><strong>Certifications:</strong> {{ candidate.certifications|default:"Not available" }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card my-5">
+            <div class="card-header bg-theme text-white">
+                <h4 class="mb-0">Candidate Registration</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">Register your profile to be considered for hiring. 
+                <br><strong>Note:</strong> LeetCode, GitHub, and LinkedIn profile URLs are mandatory for candidate eligibility.</p>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <h5 class="mt-4 border-bottom pb-2">Basic Details</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label>Full Name *</label>
+                            {{ form.full_name }}
+                        </div>
+                        <div class="col-md-6">
+                            <label>Email *</label>
+                            {{ form.email }}
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label>Phone Number *</label>
+                            {{ form.phone_number }}
+                        </div>
+                        <div class="col-md-6">
+                            <label>Job Role Applying For *</label>
+                            {{ form.job_role_applying_for }}
+                        </div>
+                    </div>
+                    
+                    <h5 class="mt-4 border-bottom pb-2">Profiles (Mandatory for Eligibility)</h5>
+                    <div class="mb-3">
+                        <label>LeetCode URL <span class="text-danger">*</span></label>
+                        {{ form.leetcode_url }}
+                    </div>
+                    <div class="mb-3">
+                        <label>GitHub URL <span class="text-danger">*</span></label>
+                        {{ form.github_url }}
+                    </div>
+                    <div class="mb-3">
+                        <label>LinkedIn URL <span class="text-danger">*</span></label>
+                        {{ form.linkedin_url }}
+                    </div>
+                    
+                    <h5 class="mt-4 border-bottom pb-2">Resume Upload</h5>
+                    <div class="mb-4">
+                        <label>Upload Resume (PDF only) *</label>
+                        {{ form.resume }}
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-theme btn-lg">Submit Application</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

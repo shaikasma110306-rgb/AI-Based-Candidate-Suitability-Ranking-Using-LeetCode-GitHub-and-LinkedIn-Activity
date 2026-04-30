@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12 mb-4">
+        <h2>Recruiter Dashboard</h2>
+        <p class="text-muted">Select a job requirement to view ranked candidates.</p>
+    </div>
+</div>
+
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-header bg-theme">
+                <h5 class="mb-0">{{ job.title }}</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Experience Required:</strong> {{ job.minimum_experience_years }} years</p>
+                <p><strong>Primary Skill:</strong> {{ job.preferred_programming_language }}</p>
+                <a href="{% url 'job_dashboard' job.id %}" class="btn btn-primary w-100">View Candidates</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">No job requirements defined yet.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="mb-4 d-flex justify-content-between align-items-center">
+    <h2>Ranked Candidates for: {{ job.title }}</h2>
+    <a href="{% url 'job_list' %}" class="btn btn-secondary">Back to Jobs</a>
+</div>
+
+<div class="table-responsive bg-white rounded shadow-sm p-3">
+    <table class="table table-hover align-middle">
+        <thead class="bg-theme text-white">
+            <tr>
+                <th>Rank</th>
+                <th>Candidate Name</th>
+                <th>Final Suitability</th>
+                <th>Resume</th>
+                <th>LeetCode</th>
+                <th>GitHub</th>
+                <th>LinkedIn</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for candidate in candidates %}
+            <tr>
+                <td><span class="badge bg-success rounded-pill fs-6">#{{ forloop.counter }}</span></td>
+                <td>
+                    <strong>{{ candidate.full_name }}</strong><br>
+                    <small class="text-muted">{{ candidate.email }}</small>
+                </td>
+                <td>
+                    {% if candidate.score %}
+                    <h5 class="text-primary mb-0">{{ candidate.score.final_score }}%</h5>
+                    {% else %}
+                    N/A
+                    {% endif %}
+                </td>
+                <td>{% if candidate.score %}{{ candidate.score.resume_score }}%{% else %}-{% endif %}</td>
+                <td>{% if candidate.score %}{{ candidate.score.leetcode_score }}%{% else %}-{% endif %}</td>
+                <td>{% if candidate.score %}{{ candidate.score.github_score }}%{% else %}-{% endif %}</td>
+                <td>{% if candidate.score %}{{ candidate.score.linkedin_score }}%{% else %}-{% endif %}</td>
+                <td>
+                    <a href="{% url 'candidate_detail' candidate.id %}" class="btn btn-sm btn-outline-info">Compare & Detail</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="8" class="text-center">No eligible candidates registered for this role yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
